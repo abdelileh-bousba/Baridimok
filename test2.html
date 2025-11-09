@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>نموذج - BaridiMock (تعليمي) - تسميات محدثة</title>
+  <style>
+    :root{
+      --bg:#f3f5f7;
+      --card:#ffffff;
+      --accent:#12306a;
+      --accent-2:#2c4a86;
+      --muted:#9aa4b2;
+      --danger:#c0392b;
+      font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Arial", sans-serif;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);-webkit-font-smoothing:antialiased}
+    .wrap{
+      max-width:420px;
+      margin:28px auto;
+      padding:18px;
+      box-sizing:border-box;
+    }
+    .header-card{
+      background:var(--accent);
+      color:#fff;
+      border-radius:10px;
+      padding:18px 16px;
+      font-size:18px;
+      font-weight:600;
+      box-shadow: 0 6px 18px rgba(18,48,106,0.12);
+      text-align:center;
+      margin-bottom:14px;
+    }
+    .version { color:var(--muted); font-size:13px; margin-bottom:12px; padding-left:6px; }
+
+    .form-card{
+      background:var(--card);
+      border-radius:10px;
+      padding:14px;
+      box-shadow: 0 6px 18px rgba(7,21,40,0.06);
+    }
+
+    /* Floating label container */
+    .field {
+      position:relative;
+      margin:14px 0 6px;
+    }
+    .input {
+      width:100%;
+      box-sizing:border-box;
+      padding:18px 12px 14px;
+      border-radius:8px;
+      border:1px solid #e1e6eb;
+      font-size:15px;
+      background:#f7f9fb;
+      color:#263238;
+      outline:none;
+      transition:box-shadow .14s, border-color .14s;
+    }
+    .input:focus{ box-shadow:0 6px 18px rgba(36,85,160,0.06); border-color:var(--accent-2); background:#fff; }
+
+    /* label that sits on top of input and moves up */
+    .float-label {
+      position:absolute;
+      right:14px;
+      top:16px;
+      background:transparent;
+      color:var(--accent-2);
+      font-weight:700;
+      font-size:15px;
+      pointer-events:none;
+      transform-origin:right top;
+      transition: all 0.16s ease;
+      padding:0 6px;
+    }
+
+    /* when input is focused or has content, move label up and shrink */
+    .field input:focus + .float-label,
+    .field input:not(:placeholder-shown) + .float-label {
+      top:-10px;
+      font-size:12px;
+      color:var(--accent);
+      background:var(--card);
+      padding:0 6px;
+    }
+
+    .required { color: var(--danger); margin-left:6px; font-weight:700; }
+
+    .row {
+      display:flex;
+      gap:10px;
+      align-items:center;
+      margin-top:6px;
+    }
+    .col { flex:1; }
+
+    .btn{
+      width:100%;
+      padding:14px 16px;
+      background:var(--accent-2);
+      color:#fff;
+      border-radius:10px;
+      font-size:16px;
+      font-weight:700;
+      border:0;
+      cursor:pointer;
+      box-shadow: 0 8px 22px rgba(44,74,134,0.18);
+      transition:transform .08s ease,filter .08s;
+    }
+    .btn:active{ transform:translateY(1px); }
+
+    .avatar { position:fixed; right:18px; bottom:92px; width:56px; height:56px; border-radius:50%; overflow:hidden; border:4px solid #fff; box-shadow:0 6px 18px rgba(0,0,0,0.12); }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block;}
+    .note { font-size:13px; color:var(--muted); margin-top:12px; text-align:center; }
+
+    .bottom-sheet-sample{
+      position:fixed;
+      left:12px;
+      right:12px;
+      bottom:10px;
+      background:#fff;
+      border-radius:22px;
+      padding:10px;
+      box-shadow:0 18px 40px rgba(15,22,40,0.12);
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#222;
+    }
+
+    @media (max-width:460px){
+      .wrap{ margin:12px; }
+      .avatar{ bottom:110px; right:10px; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="main-title">
+    <div class="header-card" id="main-title">
+      أدخلوا بيانات العرض التجريبي
+    </div>
+
+    <div class="version">Version: 1.29.1</div>
+
+    <div class="form-card" aria-describedby="form-desc">
+      <div style="background:var(--accent); color:#fff; border-radius:8px; padding:10px; text-align:center; font-weight:700; margin-bottom:12px;">
+        نموذج التصميم — للعرض فقط
+      </div>
+
+      <form id="mockForm" novalidate>
+        <!-- حقل رقم الهاتف (بتسمية جديدة "رقم الهاتف المحمول") -->
+        <div class="field">
+          <input id="phone" class="input" placeholder=" " inputmode="numeric" maxlength="15" />
+          <label class="float-label" for="phone"><span class="required">*</span> رقم الهاتف المحمول</label>
+        </div>
+
+        <!-- حقل رقم البطاقة (بتسمية جديدة "الرقم الوطني/رقم البطاقة") -->
+        <div class="field">
+          <input id="card" class="input" placeholder=" " inputmode="numeric" maxlength="19" />
+          <label class="float-label" for="card"><span class="required">*</span> الرقم الوطني / رقم البطاقة</label>
+        </div>
+
+        <!-- حقل تاريخ الميلاد (بتسمية جديدة وشرح MM/YY) -->
+        <div class="field">
+          <input id="expiry" class="input" placeholder=" " maxlength="5" />
+          <label class="float-label" for="expiry"><span class="required">*</span> تاريخ الميلاد (MM/YY)</label>
+        </div>
+
+        <div class="row" style="margin-top:18px;">
+          <div class="col">
+            <button type="submit" class="btn">إرسال</button>
+          </div>
+        </div>
+
+        <div class="note">هذه نسخة تجريبية للعرض فقط — لا تقم بإدخال بيانات حقيقية.</div>
+      </form>
+    </div>
+  </div>
+
+  <div class="avatar" title="صورة تجريبية">
+    <img src="data:image/svg+xml;utf8,
+      <svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'>
+        <rect width='100%' height='100%' fill='%23e6eef9'/>
+        <g transform='translate(20,30)'>
+          <circle cx='80' cy='40' r='36' fill='%23d6e6ff'/>
+          <rect x='24' y='100' rx='12' ry='12' width='112' height='54' fill='%23d6e6ff'/>
+        </g>
+      </svg>" alt="avatar" />
+  </div>
+
+  <div class="bottom-sheet-sample" aria-hidden="true">
+    <div>Partager l'écran avec Live</div>
+  </div>
+
+  <script>
+    // منع الإرسال الحقيقي — عرض رسالة تجريبية
+    document.getElementById('mockForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const phone = document.getElementById('phone').value.trim();
+      const card  = document.getElementById('card').value.trim();
+      const exp   = document.getElementById('expiry').value.trim();
+
+      if(!phone || !card || !exp){
+        alert('يرجى ملء جميع الحقول (هذه نسخة تجريبية، لا تدخل بيانات حقيقية).');
+        return;
+      }
+
+      alert('نجاح: هذه صفحة عرض/تصميم فقط.\n(لا تُجمَع بيانات ولا تُرسل لأي مكان)');
+    });
+
+    // تنسيق بسيط للمدخلات (كما في النسخة السابقة)
+    document.getElementById('card').addEventListener('input', function(){
+      let v = this.value.replace(/\D/g,'').slice(0,16);
+      v = v.match(/.{1,4}/g);
+      this.value = v ? v.join(' ') : '';
+    });
+
+    document.getElementById('phone').addEventListener('input', function(){
+      let v = this.value.replace(/[^\d\s\+]/g,'').slice(0,15);
+      this.value = v;
+    });
+
+    document.getElementById('expiry').addEventListener('input', function(){
+      let v = this.value.replace(/\D/g,'').slice(0,4);
+      if(v.length >= 3) v = v.slice(0,2) + '/' + v.slice(2);
+      this.value = v;
+    });
+
+    // لجعل الإدخال غير فارغ ظاهرياً حتى تعمل القاعدة :placeholder-shown بشكل جيد،
+    // نستخدم placeholder فارغ في HTML (تم وضع placeholder=" ")
+    // ولاحظ: :not(:placeholder-shown) لا يعمل في بعض متصفحات قديمة.
+  </script>
+</body>
+</html>
